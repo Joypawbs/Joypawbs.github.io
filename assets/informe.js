@@ -131,6 +131,7 @@ if (!reduce.matches && supportsObserver) {
 
 const slides = [...document.querySelectorAll('[data-slide]')];
 const links = [...document.querySelectorAll('.nav a')];
+const chapterNav = document.querySelector('.nav .in');
 const prog = $('prog'), prev = $('prev'), next = $('next'), count = $('cnt');
 let current = -1;
 let scrollFrame = 0;
@@ -150,6 +151,13 @@ function updateProgress() {
     if (active) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   });
+  const activeLink = chapterNav.querySelector('[aria-current]');
+  if (activeLink) {
+    const bounds = chapterNav.getBoundingClientRect();
+    const item = activeLink.getBoundingClientRect();
+    const offset = item.left < bounds.left ? item.left - bounds.left : Math.max(0, item.right - bounds.right);
+    if (offset) chapterNav.scrollBy({ left: offset, behavior: reduce.matches ? 'instant' : 'smooth' });
+  }
 }
 function scheduleProgress() {
   if (!scrollFrame) scrollFrame = requestAnimationFrame(updateProgress);
@@ -257,11 +265,21 @@ function setupScene(T) {
   reduce.addEventListener('change', sync);
 }
 
-// La página y el pictograma 2D no esperan a WebGL ni a la biblioteca externa.
-const three = document.createElement('script');
-three.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
-three.onload = () => {
-  if (!window.THREE) return;
-  try { setupScene(window.THREE); } catch { root.classList.remove('has3d'); $('stage').querySelector('canvas')?.remove(); }
-};
-document.head.append(three);
+// La escena se carga cerca de su sección, sin competir con las fotos ni con el texto.
+function loadScene() {
+  const three = document.createElement('script');
+  three.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+  three.onload = () => {
+    if (!window.THREE) return;
+    try { setupScene(window.THREE); } catch { root.classList.remove('has3d'); $('stage').querySelector('canvas')?.remove(); }
+  };
+  document.head.append(three);
+}
+if (supportsObserver) {
+  const nearStage = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    nearStage.disconnect();
+    loadScene();
+  }, { rootMargin: '200px 0px' });
+  nearStage.observe($('stage'));
+} else loadScene();
