@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La inseguridad en República Dominicana · Informe ciudadano</title>
-<meta name="description" content="Informe ciudadano sobre seguridad en República Dominicana: percepción, victimización y registros oficiales, con gráficos y fuentes consultables.">
+<meta name="description" content="Informe ciudadano interactivo sobre seguridad en República Dominicana: percepción provincial, victimización, hábitos cotidianos y registros oficiales verificados.">
 <meta name="theme-color" content="#faf8f2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,6 +12,12 @@
 <link rel="stylesheet" href="./assets/editorial.css">
 </head>
 <body>
+
+<div class="ambient-bg" aria-hidden="true">
+  <span class="orb orb-clay"></span>
+  <span class="orb orb-gold"></span>
+  <span class="orb orb-olive"></span>
+</div>
 
 <a class="skip" href="#problema">Saltar al informe</a>
 <div id="prog" aria-hidden="true"></div>
@@ -26,21 +32,22 @@
 </header>
 
 <main>
-<section class="hero" id="inicio" data-slide aria-labelledby="titulo">
+<section class="hero" id="inicio" data-slide data-label="Portada" aria-labelledby="titulo">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">Seguridad ciudadana</p>
-      <h1 id="titulo">La inseguridad <span><span class="hero-preposition">en</span> República Dominicana</span></h1>
-      <p class="lead">Qué dicen las encuestas sobre el miedo y la experiencia del delito, y cómo se comparan con los registros oficiales.</p>
-      <div class="hero-actions">
+      <p class="eyebrow hero-enter" style="--i:0">Seguridad ciudadana · Edición ampliada</p>
+      <h1 id="titulo" class="hero-title"><span class="word-line"><span class="w-blur" style="--w:0">La</span> <span class="w-blur" style="--w:1">inseguridad</span></span> <span><span class="hero-preposition w-blur" style="--w:2">en</span> <span class="w-blur" style="--w:3">República</span> <span class="w-blur" style="--w:4">Dominicana</span></span></h1>
+      <p class="lead hero-enter" style="--i:2">Qué revelan las encuestas nacionales sobre el miedo, las brechas territoriales y la experiencia del delito frente a los registros policiales y del CADSECI.</p>
+      <div class="hero-actions hero-enter" style="--i:3">
         <a class="cta" href="#problema">Explorar el informe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a>
         <a class="text-link" href="#metodologia">Cómo se hizo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
       </div>
-      <p class="meta">Bezaleel Patrocino Santana <span aria-hidden="true">·</span> Diciembre de 2026</p>
+      <p class="meta hero-enter" style="--i:4">Bezaleel Patrocino Santana <span aria-hidden="true">·</span> 11 fuentes públicas verificables <span aria-hidden="true">·</span> Diciembre de 2026</p>
     </div>
-    <figure class="photo hero-photo">
-      <div class="photo-frame">
+    <figure class="photo hero-photo hero-enter" style="--i:2">
+      <div class="photo-frame parallax-frame">
         <img src="./assets/santo-domingo-vista.webp" srcset="./assets/santo-domingo-vista-720.webp 720w, ./assets/santo-domingo-vista.webp 1500w" sizes="(max-width: 820px) 90vw, 46vw" width="1500" height="1000" alt="Vista aérea de la Ciudad Colonial de Santo Domingo, con la Catedral Primada y el Parque Colón en primer plano" fetchpriority="high" decoding="async">
+        <span class="glass-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg>Santo Domingo · 76,9&nbsp;% menciona la delincuencia</span>
       </div>
       <figcaption>
         <span class="photo-place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg>Ciudad Colonial, Santo Domingo</span>
@@ -53,48 +60,61 @@
 <aside class="snapshot" aria-labelledby="titulo-cifras">
   <div class="wrap">
     <h2 id="titulo-cifras">El informe en cifras</h2>
-    <div class="metrics">
-      <a class="metric" href="#opinion"><small>ENHOGAR 2022</small><b>66,5&nbsp;%</b><span>Mencionó la delincuencia como uno de los principales problemas</span></a>
-      <a class="metric" href="#vida"><small>ENHOGAR 2022</small><b>53,4&nbsp;%</b><span>Siente miedo a la delincuencia en su comunidad</span></a>
-      <a class="metric" href="#vida"><small>LAPOP 2023</small><b>24&nbsp;%</b><span>Reportó haber sufrido un delito en el último año</span></a>
-      <a class="metric" href="#paradoja"><small>CADSECI 2025</small><b>8,7</b><span>Homicidios por cada 100.000 habitantes</span></a>
+    <div class="metrics focus-grid">
+      <a class="metric spotlight rv" href="#opinion"><small>ENHOGAR 2022</small><b><span class="num" data-to="66.5" data-dec="1">66,5</span>&nbsp;%</b><span>Mencionó la delincuencia como uno de los principales problemas</span></a>
+      <a class="metric spotlight rv" style="--d:1" href="#vida"><small>ENHOGAR 2022</small><b><span class="num" data-to="53.4" data-dec="1">53,4</span>&nbsp;%</b><span>Siente miedo a la delincuencia en su comunidad</span></a>
+      <a class="metric spotlight rv" style="--d:2" href="#vida"><small>LAPOP 2023</small><b><span class="num" data-to="24" data-dec="0">24</span>&nbsp;%</b><span>Reportó haber sufrido un delito en el último año</span></a>
+      <a class="metric spotlight rv" style="--d:3" href="#paradoja"><small>CADSECI 2025</small><b><span class="num" data-to="8.7" data-dec="1">8,7</span></b><span>Homicidios por cada 100.000 habitantes</span></a>
+    </div>
+  </div>
+  <div class="marquee-wrap" aria-label="Otros indicadores verificados del informe">
+    <div class="marquee-track" id="marquee">
+      <span><b>40.243</b> viviendas visitadas en ENHOGAR 2022 (88,6&nbsp;% de respuesta)</span>
+      <span><b>76,9&nbsp;%</b> señala la delincuencia en la prov. Santo Domingo frente a <b>32,2&nbsp;%</b> en Pedernales</span>
+      <span><b>74,5&nbsp;%</b> evita salir de noche en la capital</span>
+      <span><b>78.372</b> robos registrados por vía policial en 2023</span>
+      <span><b>45,4&nbsp;%</b> de los homicidios de 2023 provino de conflictos sociales</span>
+      <span><b>951</b> homicidios intencionales consolidados en 2025</span>
+      <span><b>98&nbsp;%</b> de jóvenes consultados apoya participar en seguridad ciudadana</span>
     </div>
   </div>
 </aside>
 
 <nav class="nav" aria-label="Secciones del informe"><div class="in wrap">
-  <a href="#problema">Contexto</a><a href="#opinion">Percepción</a><a href="#causas">Consulta juvenil</a><a href="#vida">Vida cotidiana</a><a href="#paradoja">Homicidios</a><a href="#confianza">Confianza</a><a href="#soluciones">Propuestas</a><a href="#encuesta">Encuesta</a><a href="#conclusion">Conclusión</a><a href="#fuentes">Fuentes</a>
+  <span class="nav-pill" id="nav-pill" aria-hidden="true"></span>
+  <a href="#problema">Contexto</a><a href="#opinion">Percepción</a><a href="#territorio">Territorio</a><a href="#causas">Jóvenes</a><a href="#vida">Vida cotidiana</a><a href="#paradoja">Registros</a><a href="#confianza">Confianza</a><a href="#soluciones">Propuestas</a><a href="#encuesta">Encuesta</a><a href="#conclusion">Síntesis</a><a href="#fuentes">Fuentes</a>
 </div></nav>
 
-<section class="band" id="problema" data-slide><div class="wrap two">
+<section class="band" id="problema" data-slide data-label="Contexto"><div class="wrap two">
   <div>
     <p class="chapter rv"><span>01</span> Contexto</p>
     <h2 class="rv">¿Qué es la inseguridad ciudadana?</h2>
     <p class="rv" style="--d:1">Es tanto el riesgo de sufrir un delito como el temor de que ocurra. Puede cambiar decisiones cotidianas: a qué hora salimos, por dónde caminamos y en quién confiamos.</p>
-    <p class="rv" style="--d:2">Por eso, este informe distingue entre <strong>lo que la gente percibe</strong>, <strong>lo que dice haber vivido</strong> y <strong>lo que registran las autoridades</strong>.</p>
+    <p class="rv" style="--d:2">De acuerdo con el marco conceptual del <strong>PNUD</strong> empleado en consultas nacionales, la seguridad ciudadana consiste en proteger la convivencia democrática y derechos básicos como la vida, la integridad personal y la libertad de movimiento.</p>
+    <p class="rv" style="--d:3">Por eso, este informe distingue entre <mark>lo que la gente percibe, lo que dice haber vivido y lo que registran las autoridades</mark>.</p>
   </div>
   <div class="rv" style="--d:1">
     <h3 id="metodologia">Cómo hicimos este estudio</h3>
     <p>Reunimos resultados de encuestas públicas y registros administrativos. Cada fuente responde una pregunta distinta:</p>
     <div class="method">
-      <div class="tilt"><strong>ONE · ENHOGAR 2022</strong><span>Encuesta oficial: población de 15 años o más.</span></div>
-      <div class="tilt"><strong>Barómetro de las Américas</strong><span>LAPOP, Universidad de Vanderbilt: victimización declarada.</span></div>
-      <div class="tilt"><strong>ACD Media</strong><span>1.200 personas en edad de votar; enero de 2025.</span></div>
-      <div class="tilt"><strong>Participación Ciudadana</strong><span>215 respuestas de jóvenes de 18 a 35 años; muestra no probabilística.</span></div>
+      <div class="tilt spotlight"><strong>ONE · ENHOGAR 2022</strong><span>40.243 viviendas visitadas (35.665 efectivas; 88,6&nbsp;% de respuesta).</span></div>
+      <div class="tilt spotlight"><strong>Barómetro de las Américas</strong><span>LAPOP, Universidad de Vanderbilt: victimización declarada 2010–2023.</span></div>
+      <div class="tilt spotlight"><strong>ACD Media · Enero 2025</strong><span>1.200 votantes en cinco regiones; confianza del 95&nbsp;% (±2,8 puntos).</span></div>
+      <div class="tilt spotlight"><strong>CADSECI y Policía Nacional</strong><span>Registros administrativos de homicidios (2019–2025) y robos (2023).</span></div>
     </div>
     <p class="note"><strong>Cómo leer las cifras.</strong> La percepción de inseguridad, la victimización declarada y los homicidios registrados no son la misma medida. Las diferencias entre encuestas no prueban un cambio si las preguntas, poblaciones o fechas no coinciden.</p>
   </div>
 </div>
 </section>
 
-<section class="band alt" id="opinion" data-slide><div class="wrap">
+<section class="band alt" id="opinion" data-slide data-label="Percepción"><div class="wrap">
   <div class="two perception-intro">
     <div>
       <p class="chapter rv"><span>02</span> Percepción</p>
       <h2 class="rv">La delincuencia encabeza la lista de preocupaciones</h2>
       <p class="rv" style="--d:1">En ENHOGAR 2022 se podía elegir más de un problema. <mark>La delincuencia recibió más menciones que el costo de la vida</mark>.</p>
     </div>
-    <figure class="card pictogram rv" style="--d:1">
+    <figure class="card pictogram spotlight rv" style="--d:1">
       <div class="figure-top"><span>Uno de los principales problemas del país</span><a href="#fuente-enhogar">ENHOGAR 2022</a></div>
       <div class="stage" id="stage" role="img" aria-label="Pictograma de cien unidades: 67 representan, por redondeo, a quienes mencionaron la delincuencia">
         <div class="flat" id="flat" aria-hidden="true"></div>
@@ -104,76 +124,126 @@
     </figure>
   </div>
   <div class="two" style="margin-top:26px">
-    <div class="card rv tilt">
+    <div class="card rv tilt spotlight">
       <h3>Principales problemas del país</h3>
       <div class="bars" id="b-enhogar"></div>
       <div class="src">Porcentaje de personas de 15 años o más que mencionó cada problema. Se permitía más de una respuesta. <a href="#fuente-enhogar">Fuente: ONE · ENHOGAR 2022</a>.</div>
     </div>
-    <div class="card rv tilt" style="--d:2">
+    <div class="card rv tilt spotlight" style="--d:2">
       <h3>El problema número uno, en una sola respuesta</h3>
       <div class="donut"><svg viewBox="0 0 42 42" id="d-acd" role="img" aria-label="Gráfico de dona de la encuesta ACD Media, enero 2025"></svg><ul class="leg" id="l-acd"></ul></div>
       <div class="src"><a href="#fuente-acd">ACD Media, 7–9 de enero de 2025</a>. 1.200 personas en edad de votar; margen de error declarado de ±2,8 puntos porcentuales. Entre paréntesis: octubre de 2024. El total puede diferir de 100&nbsp;% por redondeo.</div>
       <details class="chart-detail"><summary>Ver el desglose de las demás respuestas</summary><p>Educación: 1,8&nbsp;%; salud: 1,7&nbsp;%; los políticos o el presidente: 1,6&nbsp;%; agua potable: 0,8&nbsp;%; ninguno: 0,7&nbsp;%; no sabe: 0,4&nbsp;%; feminicidios: 0,3&nbsp;%.</p></details>
     </div>
   </div>
-  <div class="callout rv"><b><span class="b">18,4&nbsp;%</span> → <span class="r num" data-to="37.5" data-dec="1">37,5</span><span class="r">&nbsp;%</span></b><p>La categoría «delincuencia, violencia e inseguridad» subió <strong>19,1 puntos porcentuales</strong> entre octubre de 2024 y enero de 2025 en la encuesta de ACD Media.</p></div>
+  <div class="callout glass-panel rv"><b><span class="b">18,4&nbsp;%</span> → <span class="r num" data-to="37.5" data-dec="1">37,5</span><span class="r">&nbsp;%</span></b><p>La categoría «delincuencia, violencia e inseguridad» subió <strong>19,1 puntos porcentuales</strong> entre octubre de 2024 y enero de 2025 en la encuesta de ACD Media, mientras «alto costo de la vida» pasó de 43,0&nbsp;% a 34,3&nbsp;%.</p></div>
 </div></section>
 
-<section class="band" id="causas" data-slide><div class="wrap">
-  <p class="chapter rv"><span>03</span> Consulta juvenil</p>
+<section class="band" id="territorio" data-slide data-label="Territorio"><div class="wrap">
+  <div class="section-head">
+    <div>
+      <p class="chapter rv"><span>03</span> Mapa territorial y social</p>
+      <h2 class="rv">La preocupación cambia según la provincia, la región y el nivel socioeconómico</h2>
+      <p class="rv" style="--d:1">En ENHOGAR 2022, solo <strong>cuatro provincias</strong> registraron menos de 50&nbsp;% de menciones a la delincuencia, frente al <mark>76,9&nbsp;% en la provincia Santo Domingo</mark>. Explora las tres dimensiones medidas por la ONE.</p>
+    </div>
+    <div class="segmented glass-panel rv" role="tablist" aria-label="Dimensiones de ENHOGAR 2022" id="terr-tabs">
+      <span class="seg-pill" id="seg-pill" aria-hidden="true"></span>
+      <button type="button" role="tab" aria-selected="true" aria-controls="terr-panel" id="tab-prov" data-view="provincias">Por provincia</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="terr-panel" id="tab-noche" data-view="noche">Caminar de noche</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="terr-panel" id="tab-estrato" data-view="estrato">Estrato y estudios</button>
+    </div>
+  </div>
+  <div class="two terr-layout" id="terr-panel" role="tabpanel" aria-labelledby="tab-prov">
+    <div class="card spotlight rv">
+      <h3 id="terr-title">Menciones a la delincuencia según provincia</h3>
+      <div class="bars blur-stage" id="b-territorio"></div>
+      <div class="src" id="terr-src">Porcentaje de personas de 15 años o más que señala la delincuencia entre los principales problemas del país. <a href="#fuente-provincia">Fuente: ONE · ENHOGAR 2022 vía elDinero</a>.</div>
+    </div>
+    <div class="terr-insights focus-grid">
+      <article class="card spotlight tilt rv" style="--d:1">
+        <div class="figure-top"><span id="ins-tag-1">Concentración urbana</span><span>ENHOGAR 2022</span></div>
+        <b class="big" id="ins-val-1">44,7&nbsp;pts</b>
+        <h3 id="ins-head-1">Brecha entre Santo Domingo y Pedernales</h3>
+        <p id="ins-body-1">Mientras en la provincia Santo Domingo el 76,9&nbsp;% menciona la delincuencia y en diez provincias intermedias varía entre 62,3&nbsp;% y 74,1&nbsp;%, en Pedernales baja a 32,2&nbsp;%.</p>
+      </article>
+      <article class="card spotlight tilt rv" style="--d:2">
+        <div class="figure-top"><span id="ins-tag-2">Seguridad nocturna</span><span>ONE · Regiones</span></div>
+        <b class="big b" id="ins-val-2">28,8&nbsp;%</b>
+        <h3 id="ins-head-2">Se siente «nada segura» caminando de noche en la metrópoli</h3>
+        <p id="ins-body-2">La región Metropolitana encabeza la sensación de nula seguridad nocturna (28,8&nbsp;%), seguida por Yuma (23,1&nbsp;%) y Cibao Norte (21,5&nbsp;%). En Enriquillo, el 47,0&nbsp;% dice sentirse «muy segura».</p>
+      </article>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="causas" data-slide data-label="Jóvenes"><div class="wrap">
+  <p class="chapter rv"><span>04</span> Consulta juvenil</p>
   <h2 class="rv">¿Qué preocupa a los jóvenes consultados?</h2>
   <div class="two">
     <div>
       <p class="rv">Para los jóvenes consultados por Participación Ciudadana, los problemas de su zona no son solo los robos: la <strong>falta de empleo</strong> está casi empatada con la delincuencia, y casi la mitad señala las <strong>calles sin luz</strong>.</p>
       <p class="rv" style="--d:1">En otra consulta comunitaria se mencionaron <mark>la desigualdad, el desempleo y las drogas</mark>. Son factores señalados por participantes, no pruebas de que causen un delito.</p>
-      <div class="card rv tilt" style="margin-top:18px;--d:2">
+      <div class="card rv tilt spotlight" style="margin-top:18px;--d:2">
         <h3>¿Qué tan inseguro es tu barrio?</h3>
         <div class="donut"><svg viewBox="0 0 42 42" id="d-barrio" role="img" aria-label="Gráfico de dona sobre inseguridad en el barrio"></svg><ul class="leg" id="l-barrio"></ul></div>
-        <div class="src">215 respuestas de personas de 18 a 35 años. La <a href="#fuente-jovenes">consulta de Participación Ciudadana</a> no representa a toda la juventud dominicana.</div>
+        <div class="src">215 respuestas válidas de jóvenes de 18 a 35 años en 13 provincias (63&nbsp;% mujeres; 53&nbsp;% de 18 a 25 años). La <a href="#fuente-jovenes">consulta de Participación Ciudadana</a> es no probabilística.</div>
       </div>
     </div>
-    <div class="card rv tilt" style="--d:1">
+    <div class="card rv tilt spotlight" style="--d:1">
       <h3>Principales problemas de seguridad en la zona</h3>
       <div class="bars" id="b-pc"></div>
       <div class="src">Porcentaje de participantes que eligió cada opción entre sus tres principales problemas de seguridad. <a href="#fuente-jovenes">Fuente: Participación Ciudadana</a>, gráfico 4.</div>
+      <div class="mini-split">
+        <h4>¿A quiénes consideran más afectados? (gráfico 5)</h4>
+        <div class="chip-metrics">
+          <span><b>47,0&nbsp;%</b> A todos por igual</span>
+          <span><b>38,7&nbsp;%</b> Mujeres</span>
+          <span><b>37,8&nbsp;%</b> Personas jóvenes</span>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="causes">
-    <div class="cause tilt rv"><span class="big"><span class="num" data-to="57.8" data-dec="1">57,8</span>&nbsp;%</span><h3>Falta de empleo</h3><p>Fue la segunda opción más citada, a 0,9 puntos de los robos y atracos.</p></div>
-    <div class="cause tilt rv" style="--d:1"><span class="big"><span class="num" data-to="45.2" data-dec="1">45,2</span>&nbsp;%</span><h3>Calles sin luz</h3><p>Casi la mitad señaló la falta de iluminación en su comunidad.</p></div>
-    <div class="cause tilt rv" style="--d:2"><span class="big"><span class="num" data-to="36.5" data-dec="1">36,5</span>&nbsp;%</span><h3>Venta de drogas</h3><p>Fue la cuarta opción más citada en la consulta juvenil.</p></div>
-    <div class="cause tilt rv" style="--d:3"><span class="big"><span class="num" data-to="23.9" data-dec="1">23,9</span>&nbsp;%</span><h3>Violencia vial</h3><p>Casi una cuarta parte seleccionó la violencia en el tránsito.</p></div>
-    <div class="cause tilt rv" style="--d:4"><span class="big"><span class="num" data-to="19.1" data-dec="1">19,1</span>&nbsp;%</span><h3>Corrupción</h3><p>Cerca de una quinta parte la incluyó entre sus tres opciones.</p></div>
+  <div class="causes focus-grid">
+    <div class="cause tilt spotlight rv"><span class="big"><span class="num" data-to="57.8" data-dec="1">57,8</span>&nbsp;%</span><h3>Falta de empleo</h3><p>Fue la segunda opción más citada, a 0,9 puntos de los robos y atracos.</p></div>
+    <div class="cause tilt spotlight rv" style="--d:1"><span class="big"><span class="num" data-to="45.2" data-dec="1">45,2</span>&nbsp;%</span><h3>Calles sin luz</h3><p>Casi la mitad señaló la falta de iluminación en su comunidad.</p></div>
+    <div class="cause tilt spotlight rv" style="--d:2"><span class="big"><span class="num" data-to="36.5" data-dec="1">36,5</span>&nbsp;%</span><h3>Venta de drogas</h3><p>Fue la cuarta opción más citada en la consulta juvenil.</p></div>
+    <div class="cause tilt spotlight rv" style="--d:3"><span class="big"><span class="num" data-to="23.9" data-dec="1">23,9</span>&nbsp;%</span><h3>Violencia vial</h3><p>Casi una cuarta parte seleccionó la violencia en el tránsito.</p></div>
+    <div class="cause tilt spotlight rv" style="--d:4"><span class="big"><span class="num" data-to="19.1" data-dec="1">19,1</span>&nbsp;%</span><h3>Corrupción</h3><p>Cerca de una quinta parte la incluyó entre sus tres opciones.</p></div>
   </div>
 </div></section>
 
-<section class="band alt" id="vida" data-slide><div class="wrap">
-  <p class="chapter rv"><span>04</span> Vida cotidiana</p>
+<section class="band" id="vida" data-slide data-label="Vida cotidiana"><div class="wrap">
+  <p class="chapter rv"><span>05</span> Vida cotidiana</p>
   <h2 class="rv">Cómo cambia la vida por el miedo</h2>
-  <div class="stats">
-    <div class="stat rv tilt"><b><span class="num" data-to="53.4" data-dec="1">53,4</span>&nbsp;%</b><span>siente miedo a la delincuencia en su comunidad (29,1&nbsp;% mucho, 24,3&nbsp;% algo)</span></div>
-    <div class="stat rv tilt" style="--d:1"><b><span class="num" data-to="64.5" data-dec="1">64,5</span>&nbsp;%</b><span>evita salir de noche</span></div>
-    <div class="stat rv tilt" style="--d:2"><b><span class="num" data-to="48.8" data-dec="1">48,8</span>&nbsp;%</b><span>evita llevar mucho dinero en efectivo</span></div>
-    <div class="stat rv tilt" style="--d:3"><b class="r"><span class="num" data-to="17.9" data-dec="1">17,9</span>&nbsp;%</b><span>de las mujeres se siente muy segura caminando sola de noche, frente al 26,3&nbsp;% de los hombres</span></div>
+  <div class="stats focus-grid">
+    <div class="stat rv tilt spotlight"><b><span class="num" data-to="53.4" data-dec="1">53,4</span>&nbsp;%</b><span>siente miedo a la delincuencia en su comunidad (29,1&nbsp;% mucho, 24,3&nbsp;% algo)</span></div>
+    <div class="stat rv tilt spotlight" style="--d:1"><b><span class="num" data-to="64.5" data-dec="1">64,5</span>&nbsp;%</b><span>evita salir de noche en el promedio nacional (74,5&nbsp;% en la capital)</span></div>
+    <div class="stat rv tilt spotlight" style="--d:2"><b><span class="num" data-to="48.8" data-dec="1">48,8</span>&nbsp;%</b><span>evita llevar mucho efectivo en el país (57,9&nbsp;% en la capital)</span></div>
+    <div class="stat rv tilt spotlight" style="--d:3"><b class="r"><span class="num" data-to="17.9" data-dec="1">17,9</span>&nbsp;%</b><span>de las mujeres se siente muy segura caminando sola de noche, frente al 26,3&nbsp;% de los hombres</span></div>
   </div>
   <p class="src rv">Fuente: ONE, ENHOGAR 2022, población de 15 años o más.</p>
   <div class="two" style="margin-top:34px">
-    <div class="rv">
-      <h3>Victimización declarada en las encuestas</h3>
-      <p>El Barómetro de las Américas pregunta si la persona fue víctima de un robo, hurto, agresión u otro delito en los últimos 12 meses. Entre 2010 y 2016 la cifra subió casi 10 puntos y se ha mantenido alta: en 2023 fue <strong>24&nbsp;%</strong>, por encima del promedio de América Latina y el Caribe (22&nbsp;%).</p>
-      <p class="note">En la misma encuesta de 2023, el <strong>26&nbsp;%</strong> de quienes vivían en zonas urbanas reportó haber sufrido un delito, frente al <strong>19&nbsp;%</strong> en zonas rurales. <a href="#fuente-lapop">Ver la fuente</a>.</p>
-      <p>En la provincia Santo Domingo, el <strong>76,9&nbsp;%</strong> de la población encuestada mencionó la delincuencia entre los principales problemas (<a href="#fuente-enhogar">ENHOGAR 2022</a>).</p>
+    <div class="card rv tilt spotlight">
+      <h3>Rutinas alteradas por temor a ser víctima</h3>
+      <div class="bars" id="b-habitos"></div>
+      <div class="src">Porcentaje que adoptó cada medida de autoprotección. Los datos marcados «capital» corresponden a residentes de Santo Domingo mayores de 15 años. <a href="#fuente-provincia">Fuente: ONE · ENHOGAR 2022 vía elDinero</a>.</div>
     </div>
-    <div class="card rv tilt" style="--d:1">
+    <div class="card rv tilt spotlight" style="--d:1">
       <h3>Víctimas de algún delito en el último año</h3>
       <div class="cols" id="cols"></div>
       <div class="yrs"><span>2010</span><span>2016</span><span>2019</span><span>2023</span></div>
-      <div class="src">Porcentaje de adultos. <a href="#fuente-lapop">Fuente: LAPOP, Barómetro de las Américas</a>.</div>
+      <div class="chip-metrics" style="margin-top:14px">
+        <span><b>26&nbsp;%</b> Hombres vs. <b>22&nbsp;%</b> mujeres (2023)</span>
+        <span><b>26&nbsp;%</b> Zona urbana vs. <b>19&nbsp;%</b> rural</span>
+        <span><b>22&nbsp;%</b> Promedio regional LAC</span>
+      </div>
+      <div class="src">Porcentaje de adultos que declaró haber sufrido un delito en los 12 meses previos. En la región, Ecuador marcó 36&nbsp;% y El Salvador 10&nbsp;%. <a href="#fuente-lapop">Fuente: LAPOP, Barómetro de las Américas</a>.</div>
     </div>
   </div>
   <figure class="photo report-photo rv">
-    <div class="photo-frame">
+    <div class="photo-frame parallax-frame">
       <img src="./assets/parque-colon.webp" width="1200" height="800" alt="Personas paseando por el Parque Colón frente a la Catedral Primada de Santo Domingo" loading="lazy" decoding="async">
+      <span class="glass-chip" aria-hidden="true">41,0&nbsp;% dejó de visitar amigos o familiares por temor</span>
     </div>
     <figcaption>
       <span class="photo-place">Vida cotidiana en el Parque Colón, Santo Domingo</span>
@@ -182,101 +252,143 @@
   </figure>
 </div></section>
 
-<section class="band" id="paradoja" data-slide><div class="wrap">
-  <p class="chapter rv"><span>05</span> Registros oficiales</p>
+<section class="band alt" id="paradoja" data-slide data-label="Registros"><div class="wrap">
+  <p class="chapter rv"><span>06</span> Registros oficiales</p>
   <h2 class="rv">Homicidios y miedo: dos indicadores distintos</h2>
   <p class="rv" style="--d:1">La tasa de homicidios registra una forma de violencia. No mide los robos, las agresiones ni el temor que declaran las personas en las encuestas.</p>
   <div class="scrolly" style="margin-top:20px">
     <div class="sticky">
-      <div class="card rv">
+      <div class="card spotlight rv">
         <h3>Tasa de homicidios por cada 100.000 habitantes</h3>
-        <div class="fig"><svg id="c-hom" role="img" aria-label="Gráfico de línea de la tasa de homicidios 2019 a 2025"></svg></div>
-        <div class="src"><a href="#fuente-homicidios">Fuentes de la serie</a>. Se muestran cifras de referencia de distintas publicaciones; no forman una serie homologada. No se trazan datos para 2020 ni 2021.</div>
+        <div class="fig" id="hom-wrap">
+          <svg id="c-hom" role="img" aria-label="Gráfico de línea de la tasa de homicidios 2019 a 2025"></svg>
+          <div class="chart-tooltip" id="hom-tip" hidden></div>
+        </div>
+        <div class="src"><a href="#fuente-homicidios">Fuentes de la serie</a>. Pasa el cursor o toca cada punto para ver el detalle institucional. Se muestran cifras de distintas publicaciones; no se trazan 2020 ni 2021.</div>
       </div>
     </div>
     <div class="steps" id="steps">
-      <div class="step" data-y="2022"><b class="r">13,2</b><p>En <strong>2022</strong> se observa la tasa más alta entre los años incluidos en el gráfico.</p></div>
-      <div class="step" data-y="2025"><b class="b">8,7</b><p>El CADSECI registró <strong>951 homicidios intencionales</strong> en 2025. La tasa revisada fue de <strong>8,7</strong> por cada 100.000 habitantes, 0,6 puntos por encima del dato preliminar.</p></div>
-      <div class="step" data-y="all"><b class="s">¿Y el miedo?</b><p>Una tasa de homicidios más baja no demuestra que el miedo haya disminuido. Para saberlo hacen falta <strong>encuestas comparables en el tiempo</strong>.</p></div>
+      <div class="step" data-y="2022"><b class="r">13,2</b><p>En <strong>2022</strong> se contabilizaron <strong>1.586 homicidios</strong>, la tasa más alta entre los años incluidos en el gráfico.</p></div>
+      <div class="step" data-y="2023"><b class="s">11,5</b><p>En <strong>2023</strong> bajó a <strong>1.475 homicidios</strong> y 3.378 heridos; <strong>11 de las 32 provincias</strong> reportaron tasa cero en el balance policial.</p></div>
+      <div class="step" data-y="2025"><b class="b">8,7</b><p>El CADSECI consolidó <strong>951 homicidios intencionales</strong> en 2025: una tasa revisada de <strong>8,7</strong> por cada 100.000 habitantes (+0,6 puntos tras validación interinstitucional).</p></div>
       <div class="step" data-y="all"><b>Por eso</b><p>las encuestas complementan los registros: pueden recoger <mark>experiencias que no llegaron a denunciarse</mark>.</p></div>
+    </div>
+  </div>
+  <div class="two" style="margin-top:34px">
+    <div class="card rv tilt spotlight">
+      <h3>Clasificación de los 1.475 homicidios de 2023</h3>
+      <div class="seg-bar" id="seg-hom" aria-hidden="true"></div>
+      <div class="bars" id="b-hom-tipo" style="margin-top:14px"></div>
+      <div class="src">Casi la mitad provino de riñas y conflictos de convivencia, casi el doble que los atribuidos a delincuencia común. <a href="#fuente-homicidios">Fuente: Estadísticas de Criminalidad 2023, Policía Nacional vía Acento</a>.</div>
+    </div>
+    <div class="card rv tilt spotlight" style="--d:1">
+      <h3>Modalidades de los 78.372 robos registrados (2023)</h3>
+      <div class="seg-bar" id="seg-robos" aria-hidden="true"></div>
+      <div class="bars" id="b-robos" style="margin-top:14px"></div>
+      <div class="src">Los robos simples y los asaltos concentran el 69,0&nbsp;% del total registrado en el año. <a href="#fuente-homicidios">Fuente: Policía Nacional vía Acento</a>.</div>
     </div>
   </div>
 </div></section>
 
-<section class="band alt" id="confianza" data-slide><div class="wrap two">
+<section class="band" id="confianza" data-slide data-label="Confianza"><div class="wrap two">
   <div>
-    <p class="chapter rv"><span>06</span> Instituciones</p>
-  <h2 class="rv">Poca confianza en quienes deben protegernos</h2>
+    <p class="chapter rv"><span>07</span> Instituciones</p>
+    <h2 class="rv">Poca confianza en quienes deben protegernos</h2>
     <p class="rv" style="--d:1">La Encuesta de Cultura Democrática de 2024 ubicó a la <mark>Policía Nacional por debajo de los ayuntamientos y la Justicia</mark> en confianza alta o moderada.</p>
-    <p class="rv" style="--d:2">En otra encuesta, Gallup RD preguntó por la gestión del Gobierno en seguridad ciudadana: el <strong>55&nbsp;%</strong> la evaluó mal y el <strong>39&nbsp;%</strong> la evaluó bien. <a href="#fuente-gallup">Ver la fuente</a>.</p>
+    <p class="rv" style="--d:2">En enero de 2025, la encuesta nacional de <strong>ACD Media</strong> mostró una brecha marcada por áreas de gestión: mientras Educación (54,2&nbsp;% buena o muy buena) y Salud (50,4&nbsp;%) obtuvieron mayoría positiva, <strong>Seguridad recibió 55,1&nbsp;% de valoración mala o muy mala</strong> (41,9&nbsp;% mala y 13,2&nbsp;% muy mala) frente a 34,3&nbsp;% positiva.</p>
+    <p class="rv" style="--d:3">En la medición posterior de <strong>Gallup RD</strong>, el <strong>55&nbsp;%</strong> evaluó mal la gestión gubernamental en seguridad ciudadana y el <strong>39&nbsp;%</strong> la evaluó bien. <a href="#fuente-gallup">Ver la fuente</a>.</p>
+    <div class="card spotlight rv" style="margin-top:20px;--d:3">
+      <h3>Evaluación por áreas de gestión (ACD Media, enero 2025)</h3>
+      <div class="bars" id="b-sectores"></div>
+      <div class="src">Porcentaje que califica cada área como «buena» o «muy buena» frente a «seguridad» (34,3&nbsp;% positiva; 55,1&nbsp;% negativa). <a href="#fuente-acd">Fuente: ACD Media</a>.</div>
+    </div>
   </div>
-  <div class="card rv tilt" style="--d:1">
+  <div class="card rv tilt spotlight" style="--d:1">
     <div class="gauge">
       <div class="ring"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.915" class="track"/><circle class="fg" cx="21" cy="21" r="15.915" pathLength="100"/></svg><b>22,2&nbsp;%</b></div>
       <p style="margin:0">El <strong>22,2&nbsp;%</strong> reportó confianza alta o moderada en la Policía Nacional. El resto no necesariamente declaró desconfianza total.</p>
     </div>
-    <h3>Confianza alta o moderada en instituciones</h3>
+    <h3>Confianza alta o moderada en diez instituciones</h3>
     <div class="bars" id="b-conf"></div>
-    <div class="src"><a href="#fuente-confianza">Fuente: Encuesta de Cultura Democrática 2024</a>, informe de Participación Ciudadana con la Unión Europea.</div>
+    <div class="src"><a href="#fuente-confianza">Fuente: Encuesta de Cultura Democrática 2024</a>, informe de Participación Ciudadana con la Unión Europea. En partidos políticos, el 43,9&nbsp;% afirmó no confiar «nada».</div>
   </div>
 </div></section>
 
-<section class="band" id="soluciones" data-slide><div class="wrap">
-  <p class="chapter rv"><span>07</span> Propuestas</p>
+<section class="band alt" id="soluciones" data-slide data-label="Propuestas"><div class="wrap">
+  <p class="chapter rv"><span>08</span> Propuestas</p>
   <h2 class="rv">Soluciones que proponemos</h2>
   <p class="rv" style="--d:1">Estas medidas responden a problemas señalados en las fuentes. Se presentan como propuestas, no como intervenciones cuya eficacia haya demostrado este informe.</p>
-  <div class="sol">
-    <div class="rv tilt"><h3>Empleo y formación para jóvenes</h3><p>Programas de primer empleo, pasantías y cursos técnicos en los barrios, en alianza con empresas e INFOTEP.</p><small>Desempleo · 57,8&nbsp;%</small></div>
-    <div class="rv tilt" style="--d:1"><h3>Iluminar calles y espacios públicos</h3><p>Que los ayuntamientos prioricen luminarias en calles, paradas y parques donde más se reportan atracos.</p><small>Calles oscuras · 45,2&nbsp;%</small></div>
-    <div class="rv tilt" style="--d:2"><h3>Prevención de drogas en las escuelas</h3><p>Charlas, orientación y atención a jóvenes en riesgo, junto con persecución de los puntos de venta.</p><small>Drogas · 36,5&nbsp;%</small></div>
-    <div class="rv tilt"><h3>Reforma y confianza en la Policía</h3><p>Mejor formación y salario de los agentes, sanciones a la corrupción y patrullaje cercano a la comunidad.</p><small>Confianza alta o moderada · 22,2&nbsp;%</small></div>
-    <div class="rv tilt" style="--d:1"><h3>Deporte y cultura</h3><p>Canchas, clubes y actividades culturales que ofrezcan a los jóvenes espacios seguros de encuentro.</p><small>Prevención comunitaria</small></div>
-    <div class="rv tilt" style="--d:2"><h3>Participación de la comunidad</h3><p>Juntas de vecinos organizadas y canales seguros para denunciar. El 98&nbsp;% de los jóvenes cree que la ciudadanía debe participar en la seguridad.</p><small>Impunidad y miedo a denunciar</small></div>
+  <div class="sol focus-grid">
+    <div class="rv tilt spotlight"><h3>Empleo y formación para jóvenes</h3><p>Programas de primer empleo, pasantías y cursos técnicos en los barrios, en alianza con empresas e INFOTEP.</p><small>Desempleo juvenil · 57,8&nbsp;%</small></div>
+    <div class="rv tilt spotlight" style="--d:1"><h3>Iluminar calles y espacios públicos</h3><p>Que los ayuntamientos prioricen luminarias en calles, paradas y parques donde más se reportan atracos.</p><small>Calles sin luz · 45,2&nbsp;%</small></div>
+    <div class="rv tilt spotlight" style="--d:2"><h3>Prevención de drogas en las escuelas</h3><p>Charlas, orientación y atención a jóvenes en riesgo, junto con persecución de los puntos de venta.</p><small>Venta de drogas · 36,5&nbsp;%</small></div>
+    <div class="rv tilt spotlight"><h3>Reforma y confianza en la Policía</h3><p>Mejor formación y salario de los agentes, sanciones a la corrupción y patrullaje cercano a la comunidad.</p><small>Confianza alta o moderada · 22,2&nbsp;%</small></div>
+    <div class="rv tilt spotlight" style="--d:1"><h3>Mediación comunitaria y convivencia</h3><p>Unidades barriales de resolución pacífica de disputas, dado que los conflictos sociales superan a la delincuencia en el origen de los homicidios.</p><small>Conflictos sociales · 45,4&nbsp;% (2023)</small></div>
+    <div class="rv tilt spotlight" style="--d:2"><h3>Participación local activa</h3><p>Juntas de vecinos y cabildos abiertos: en LAPOP 2023, el 17&nbsp;% participó en espacios municipales (primer lugar regional) y el 98&nbsp;% juvenil respalda involucrarse.</p><small>98&nbsp;% apoya participar</small></div>
   </div>
+  <figure class="photo report-photo rv">
+    <div class="photo-frame parallax-frame">
+      <img src="./assets/calle-el-conde.webp" width="1280" height="720" alt="Corredor peatonal arbolado con farolas y comercios abiertos en la calle El Conde, Santo Domingo" loading="lazy" decoding="async">
+      <span class="glass-chip" aria-hidden="true">Espacio público activo e iluminación peatonal</span>
+    </div>
+    <figcaption>
+      <span class="photo-place">Calle El Conde, Ciudad Colonial de Santo Domingo</span>
+      <span class="photo-credit">Imagen de contexto urbano. <a href="https://commons.wikimedia.org/wiki/File:Dominican_Republic,_Santo_Domingo,_Calle_El_Conde.jpg">Dr. Thomas Liptak</a> · 2025 · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a> · Recorte</span>
+    </figcaption>
+  </figure>
 </div></section>
 
-<section class="band alt" id="encuesta" data-slide><div class="wrap">
-  <p class="chapter rv"><span>08</span> Trabajo de campo</p>
+<section class="band" id="encuesta" data-slide data-label="Encuesta"><div class="wrap">
+  <p class="chapter rv"><span>09</span> Trabajo de campo</p>
   <h2 class="rv">La encuesta que diseñamos</h2>
-  <p class="rv" style="--d:1">Este cuestionario es una propuesta para explorar las percepciones de una comunidad. No se ha aplicado para este informe. Una muestra de conveniencia no permite extrapolar resultados a todo el país.</p>
-  <ol class="qs">
-    <li class="rv">Edad<span>Menos de 18 · 18–30 · 31–50 · Más de 50</span></li>
-    <li class="rv" style="--d:1">Sexo<span>Masculino · Femenino</span></li>
-    <li class="rv">¿Te sientes seguro/a en tu sector?<span>Muy seguro · Algo seguro · Poco seguro · Nada seguro</span></li>
-    <li class="rv" style="--d:1">¿Cuál crees que es la principal causa de la delincuencia? (una sola)<span>Desempleo · Pobreza y desigualdad · Drogas · Falta de educación · Corrupción e impunidad · Desintegración familiar · Poca presencia policial</span></li>
-    <li class="rv">¿Qué otros factores influyen? (varios)<span>Calles sin luz · Jóvenes sin actividades · Alcohol · Redes sociales y música · Falta de valores · Armas ilegales</span></li>
-    <li class="rv" style="--d:1">¿Tú o tu familia fueron víctimas de un robo o asalto en el último año?<span>Sí · No</span></li>
-    <li class="rv">¿Confías en la Policía Nacional?<span>Mucho · Algo · Poco · Nada</span></li>
-    <li class="rv" style="--d:1">¿Cuál sería la mejor solución? (una sola)<span>Más empleos · Mejor educación · Más patrullaje · Deporte y cultura · Leyes contra la corrupción · Iluminar calles</span></li>
+  <p class="rv" style="--d:1">Este cuestionario es una propuesta para explorar las percepciones de una comunidad. No se ha aplicado para este informe. Selecciona cualquier opción para consultar al instante el <strong>dato nacional verificado</strong> con el que puede compararse.</p>
+  <div class="survey-bar glass-panel rv" id="survey-feedback" aria-live="polite">
+    <div>
+      <small id="sf-kicker">Instrumento interactivo · 0 de 8 preguntas exploradas</small>
+      <p id="sf-text">Haz clic en cualquier opción de respuesta abajo para ver cómo se relaciona cada pregunta con los hallazgos de ENHOGAR 2022, LAPOP 2023, Participación Ciudadana y Cultura Democrática 2024.</p>
+    </div>
+    <button type="button" class="reset-btn" id="sf-reset" hidden>Reiniciar selección</button>
+  </div>
+  <ol class="qs" id="qs-list">
+    <li class="rv spotlight" data-q="0"><strong>Edad</strong><span class="q-opts" data-choices="Menos de 18|18–30|31–50|Más de 50">Menos de 18 · 18–30 · 31–50 · Más de 50</span></li>
+    <li class="rv spotlight" style="--d:1" data-q="1"><strong>Sexo</strong><span class="q-opts" data-choices="Masculino|Femenino">Masculino · Femenino</span></li>
+    <li class="rv spotlight" data-q="2"><strong>¿Te sientes seguro/a en tu sector?</strong><span class="q-opts" data-choices="Muy seguro|Algo seguro|Poco seguro|Nada seguro">Muy seguro · Algo seguro · Poco seguro · Nada seguro</span></li>
+    <li class="rv spotlight" style="--d:1" data-q="3"><strong>¿Cuál crees que es la principal causa de la delincuencia? (una sola)</strong><span class="q-opts" data-choices="Desempleo|Pobreza y desigualdad|Drogas|Falta de educación|Corrupción e impunidad|Desintegración familiar|Poca presencia policial">Desempleo · Pobreza y desigualdad · Drogas · Falta de educación · Corrupción e impunidad · Desintegración familiar · Poca presencia policial</span></li>
+    <li class="rv spotlight" data-q="4"><strong>¿Qué otros factores influyen? (varios)</strong><span class="q-opts" data-multi="1" data-choices="Calles sin luz|Jóvenes sin actividades|Alcohol|Redes sociales y música|Falta de valores|Armas ilegales">Calles sin luz · Jóvenes sin actividades · Alcohol · Redes sociales y música · Falta de valores · Armas ilegales</span></li>
+    <li class="rv spotlight" style="--d:1" data-q="5"><strong>¿Tú o tu familia fueron víctimas de un robo o asalto en el último año?</strong><span class="q-opts" data-choices="Sí|No">Sí · No</span></li>
+    <li class="rv spotlight" data-q="6"><strong>¿Confías en la Policía Nacional?</strong><span class="q-opts" data-choices="Mucho|Algo|Poco|Nada">Mucho · Algo · Poco · Nada</span></li>
+    <li class="rv spotlight" style="--d:1" data-q="7"><strong>¿Cuál sería la mejor solución? (una sola)</strong><span class="q-opts" data-choices="Más empleos|Mejor educación|Más patrullaje|Deporte y cultura|Leyes contra la corrupción|Iluminar calles">Más empleos · Mejor educación · Más patrullaje · Deporte y cultura · Leyes contra la corrupción · Iluminar calles</span></li>
   </ol>
 </div></section>
 
-<section class="band concl" id="conclusion" data-slide><div class="wrap">
-  <p class="chapter rv"><span>09</span> Síntesis</p>
+<section class="band concl" id="conclusion" data-slide data-label="Síntesis"><div class="wrap">
+  <p class="chapter rv"><span>10</span> Síntesis</p>
   <h2 class="rv">Conclusión</h2>
   <p class="rv" style="--d:1">En ENHOGAR 2022, <strong>aproximadamente dos de cada tres</strong> personas de 15 años o más mencionaron la delincuencia como uno de los principales problemas del país. En la encuesta de LAPOP de 2023, <strong>casi una de cada cuatro</strong> reportó haber sufrido un delito en los 12 meses anteriores.</p>
-  <p class="rv" style="--d:2">Una cifra no sustituye a otra. Leer juntos los registros y las encuestas permite formular mejores preguntas y diferenciar <mark>qué se registró, qué vivieron las personas y cómo lo percibieron</mark>.</p>
+  <p class="rv" style="--d:2">Al mismo tiempo, los datos territoriales y policiales muestran matices indispensables: cuatro provincias se mantienen por debajo del 50&nbsp;% de mención, la tasa consolidada de homicidios bajó a <strong>8,7 por cada 100.000 habitantes en 2025</strong> y casi la mitad de los homicidios clasificados en 2023 se vinculó a conflictos de convivencia.</p>
+  <p class="rv" style="--d:3">Una cifra no sustituye a otra. Leer juntos los registros y las encuestas permite formular mejores preguntas y diferenciar <mark>qué se registró, qué vivieron las personas y cómo lo percibieron</mark>.</p>
 </div></section>
 
-<section class="band" id="fuentes" data-slide><div class="wrap">
-  <p class="chapter rv"><span>10</span> Referencias</p>
+<section class="band" id="fuentes" data-slide data-label="Fuentes"><div class="wrap">
+  <p class="chapter rv"><span>11</span> Referencias</p>
   <h2 class="rv">Fuentes</h2>
   <ol class="refs rv">
-    <li id="fuente-enhogar">ONE, ENHOGAR 2022: principales problemas del país, vía <a href="https://www.prensa-latina.cu/2024/12/30/delincuencia-e-inseguridad-mayores-preocupaciones-de-los-dominicanos/">Prensa Latina</a> y <a href="https://eldinero.com.do/218628/los-10-principales-problemas-sociales-que-preocupan-a-los-dominicanos/">elDinero</a>.</li>
-    <li>ONE, ENHOGAR 2022: delincuencia por provincia, vía <a href="https://eldinero.com.do/258823/santo-domingo-mas-del-50-de-sus-residentes-usa-menos-efectivo-por-temor-a-la-delincuencia/">elDinero</a>.</li>
+    <li id="fuente-enhogar">ONE, ENHOGAR 2022 (40.243 viviendas visitadas; 35.665 efectivas): principales problemas del país, seguridad nocturna regional y brechas por estrato y escolaridad, vía <a href="https://www.prensa-latina.cu/2024/12/30/delincuencia-e-inseguridad-mayores-preocupaciones-de-los-dominicanos/">Prensa Latina</a> y <a href="https://eldinero.com.do/218628/los-10-principales-problemas-sociales-que-preocupan-a-los-dominicanos/">elDinero</a>.</li>
+    <li id="fuente-provincia">ONE, ENHOGAR 2022: percepción de delincuencia por provincia y cambios de hábitos cotidianos en el país y en Santo Domingo, vía <a href="https://eldinero.com.do/258823/santo-domingo-mas-del-50-de-sus-residentes-usa-menos-efectivo-por-temor-a-la-delincuencia/">elDinero</a>.</li>
     <li id="fuente-acd">ACD Media, <a href="https://7dias.com.do/wp-content/uploads/2025/01/19-Encuesta-ACD.pdf">Encuesta Nacional de Opinión Pública, enero 2025</a> (PDF).</li>
     <li id="fuente-jovenes">Participación Ciudadana, <a href="https://pciudadana.org/wp-content/uploads/2026/04/Propuestas-jovenes-en-Seg.-Ciudadana.pdf">Propuestas de jóvenes en seguridad ciudadana</a> (PDF).</li>
     <li>Participación Ciudadana, consulta sobre causas de la delincuencia, vía <a href="https://cdn.com.do/?p=1015756">CDN</a>.</li>
     <li id="fuente-lapop">LAPOP, Barómetro de las Américas 2016/17, vía <a href="https://www.vanderbilt.edu/lapop/news/121217.dr-acento.pdf">Acento</a>; 2018/19, vía <a href="https://www.vanderbilt.edu/lapop/news/112219-DominicanRepublic-elcaribe.pdf">El Caribe</a>; 2023, vía <a href="https://eldia.com.do/la-economia-principal-preocupacion-de-los-dominicanos/">El Día</a>.</li>
-    <li id="fuente-homicidios">Homicidios: <a href="https://eldia.com.do/homicidios-son-la-segunda-causa-de-muertes-violentas/">ONE (2019)</a>, <a href="https://acento.com.do/actualidad/criminalidad-se-redujo-en-2023-en-el-pais-9288374.html">Acento (2022–2023)</a>, <a href="https://presidencia.gob.do/noticias/estudio-anual-de-insight-crime-destaca-caida-de-un-164-en-tasa-de-homicidios-de-rd-en-2024">Presidencia / InSight Crime (2024)</a>, <a href="https://presidencia.gob.do/noticias/rd-cerro-2025-con-tasa-de-87-homicidios-por-cada-100000-habitantes-segun-el-cadseci">CADSECI (2025)</a>.</li>
+    <li id="fuente-homicidios">Homicidios y robos registrados: <a href="https://eldia.com.do/homicidios-son-la-segunda-causa-de-muertes-violentas/">ONE (2019)</a>, <a href="https://acento.com.do/actualidad/criminalidad-se-redujo-en-2023-en-el-pais-9288374.html">Policía Nacional vía Acento (2022–2023, clasificación de homicidios y robos)</a>, <a href="https://presidencia.gob.do/noticias/estudio-anual-de-insight-crime-destaca-caida-de-un-164-en-tasa-de-homicidios-de-rd-en-2024">Presidencia / InSight Crime (2024)</a>, <a href="https://presidencia.gob.do/noticias/rd-cerro-2025-con-tasa-de-87-homicidios-por-cada-100000-habitantes-segun-el-cadseci">CADSECI (2025)</a>.</li>
     <li id="fuente-confianza">Encuesta de Cultura Democrática 2024, vía <a href="https://eldia.com.do/la-gente-desconfia-de-los-partidos-politicos/">El Día</a>.</li>
     <li id="fuente-gallup">Gallup RD, evaluación de la gestión en seguridad ciudadana, vía <a href="https://eldia.com.do/55-considera-que-el-gobierno-hizo-mal-trabajo-en-seguridad-ciudadana/">El Día</a>.</li>
+    <li>Fotografías documentales: Mario Durán y German Valverde (2019), Mario Roberto Durán Ortiz (2018) y Dr. Thomas Liptak (2025), vía Wikimedia Commons bajo licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>.</li>
   </ol>
 </div></section>
 </main>
 <footer><div class="wrap">Bezaleel Patrocino Santana · Ciudadanía y Democracia Participativa · Diciembre de 2026</div></footer>
 
-<div class="deck" role="group" aria-label="Modo exposición"><button id="prev" type="button" aria-label="Sección anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button><span id="cnt">1/11</span><button id="next" type="button" aria-label="Sección siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></button></div>
+<div class="deck" role="group" aria-label="Modo exposición"><button id="prev" type="button" aria-label="Sección anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button><span class="deck-status"><strong id="deck-label">Portada</strong><span id="cnt">1/12</span></span><button id="next" type="button" aria-label="Sección siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></button></div>
 
 <script src="./assets/informe.js" defer></script>
 </body>
