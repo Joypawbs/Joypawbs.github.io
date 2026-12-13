@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+exec pnpm dlx vite@^8.3.7 --port "$PORT" --host

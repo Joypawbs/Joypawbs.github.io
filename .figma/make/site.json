@@ -1,0 +1,10 @@
+{
+  "description": "Prepares an imported web project for live preview and deployment, helping developers verify that the app renders and its deploy setup is ready.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
