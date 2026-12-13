@@ -11,7 +11,7 @@ const palette = { clay: '#8c392a', olive: '#4e5a43', gold: '#ac8049', sand: '#c7
 const stageModes = {
   delincuencia: {
     count: 67, value: 66.5, dec: 1,
-    kicker: 'Escultura de 100 personas', src: ['ENHOGAR 2022', '#fuente-enhogar'],
+    kicker: 'De cada 100 personas', src: ['ENHOGAR 2022', '#fuente-enhogar'],
     lbl1: 'Mencionó la delincuencia', lbl2: 'Resto de encuestados',
     desc: 'de las personas de 15 años o más mencionó la delincuencia entre los principales problemas del país.',
   },
