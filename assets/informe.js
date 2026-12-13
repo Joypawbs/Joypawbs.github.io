@@ -18,7 +18,7 @@ const stageModes = {
   miedo: {
     count: 53, value: 53.4, dec: 1,
     kicker: 'Sensación en el entorno', src: ['ENHOGAR 2022', '#fuente-enhogar'],
-    lbl1: 'Siente algo o mucho miedo', lbl2: 'Sin temor declarado',
+    lbl1: 'Siente algo o mucho miedo', lbl2: 'Resto de respuestas',
     desc: 'de las personas de 15 años o más siente algo (24,3\u00a0%) o mucho miedo (29,1\u00a0%) en su comunidad.',
   },
   victima: {
@@ -36,22 +36,59 @@ const stageModes = {
 };
 let activeStageCount = 67;
 let notifySceneMode = null;
+const flatCells = Array.from({ length: 100 }, () => document.createElement('i'));
+$('flat').append(...flatCells);
 function renderFlatGrid(n) {
-  $('flat').innerHTML = Array.from({ length: 100 }, (_, i) => `<i${i < n ? ' class="k"' : ''}></i>`).join('');
+  flatCells.forEach((cell, i) => cell.classList.toggle('k', i < n));
 }
 renderFlatGrid(activeStageCount);
 
-// Cinta cinética continua
-const marquee = $('marquee');
-if (marquee && !reduce.matches) {
-  marquee.innerHTML += marquee.innerHTML.replace(/<span>/g, '<span aria-hidden="true">');
+function tabIndexForKey(event, index, size) {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return -1;
+  if (event.key === 'Home') return 0;
+  if (event.key === 'End') return size - 1;
+  if (event.key === 'ArrowRight') return (index + 1) % size;
+  if (event.key === 'ArrowLeft') return (index - 1 + size) % size;
+  return -1;
 }
 
-function bars(id, rows, interactive = false) {
+const evidence = $('evidence');
+const evidenceTabs = [...evidence.querySelectorAll('[data-evidence]')];
+$('evidence-tabs').setAttribute('role', 'tablist');
+$('evidence-tabs').setAttribute('aria-label', 'Indicadores del informe');
+function showEvidence(active) {
+  evidenceTabs.forEach(tab => {
+    const selected = active === tab;
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    $(tab.dataset.evidence).hidden = !selected;
+  });
+}
+evidenceTabs.forEach((tab, index) => {
+  const panel = $(tab.dataset.evidence);
+  tab.setAttribute('role', 'tab');
+  tab.setAttribute('aria-controls', panel.id);
+  panel.setAttribute('role', 'tabpanel');
+  panel.setAttribute('aria-labelledby', tab.id);
+  panel.tabIndex = 0;
+  tab.addEventListener('click', event => { event.preventDefault(); showEvidence(tab); });
+  tab.addEventListener('keydown', event => {
+    if (event.key === ' ') { event.preventDefault(); showEvidence(tab); return; }
+    const target = tabIndexForKey(event, index, evidenceTabs.length);
+    if (target < 0) return;
+    event.preventDefault();
+    showEvidence(evidenceTabs[target]);
+    evidenceTabs[target].focus();
+  });
+});
+showEvidence(evidenceTabs[0]);
+evidence.classList.add('evidence-ready');
+
+function bars(id, rows, { interactive = false, rate = false } = {}) {
   const el = $(id);
   if (!el) return;
   el.innerHTML = rows.map(([label, value, featured], i) =>
-    `<div class="bar${featured ? ' hi' : ''}"${interactive ? ` data-idx="${i}"` : ''}><span>${label}</span><span class="t" aria-hidden="true"><i style="--w:${value}%;--i:${i}"></i></span><span class="v">${fmt(value)}</span></div>`
+    `<div class="bar${featured ? ' hi' : ''}"${interactive ? ` data-idx="${i}"` : ''}><span>${label}</span><span class="t" aria-hidden="true"><i style="--w:${rate ? value / 15 * 100 : value}%;--i:${i}"></i></span><span class="v">${rate ? fmtNumber.format(value) : fmt(value)}</span></div>`
   ).join('');
 }
 function segBar(id, rows) {
