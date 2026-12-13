@@ -188,6 +188,8 @@ bars('b-conf', [
     { label: 'Delincuencia', a: 18.4, b: 37.5, color: palette.clay, w: 3.4 },
     { label: 'Desempleo', a: 5.8, b: 7.0, color: palette.gold, w: 2.1 },
   ];
+  const pct = v => `${v.toLocaleString('es-DO', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}\u00a0%`;
+  svg.setAttribute('aria-label', `Gráfico de pendientes, octubre de 2024 a enero de 2025. ${series.map(s => `${s.label}: de ${pct(s.a)} a ${pct(s.b)}`).join('; ')}.`);
   let out = `
     <line x1="${x1}" x2="${x1}" y1="22" y2="156" stroke="#d8cebe" stroke-dasharray="3 3"/>
     <line x1="${x2}" x2="${x2}" y1="22" y2="156" stroke="#d8cebe" stroke-dasharray="3 3"/>
@@ -335,12 +337,19 @@ function drawAtlas(data) {
     const [gx] = mapProj(19, lon);
     grid += `<line class="map-grid" x1="${gx.toFixed(1)}" x2="${gx.toFixed(1)}" y1="110" y2="1060"/><text class="map-deg" x="${(gx + 8).toFixed(1)}" y="1044">${Math.abs(lon)}°O</text>`;
   });
+  // Área táctil invisible: tan grande como permita la distancia al marcador vecino más cercano.
+  const pos = data.pins.map(p => mapProj(p.lat, p.lon));
+  const hitR = pos.map(([cx, cy], i) => {
+    const near = Math.min(Infinity, ...pos.filter((_, j) => j !== i).map(([x2, y2]) => Math.hypot(cx - x2, cy - y2)));
+    return Math.max(data.pins[i].r * 1.35, Math.min(54, near / 2 - 2));
+  });
   const pins = data.pins.map((p, idx) => {
-    const [cx, cy] = mapProj(p.lat, p.lon);
-    return `<g class="map-pin${idx === 0 ? ' is-active' : ''}" data-pin="${idx}" data-row="${p.row ?? ''}" tabindex="0" role="button" aria-label="${p.name}: ${p.val}" style="--pin-c:${p.color}">
+    const [cx, cy] = pos[idx];
+    return `<g class="map-pin${idx === 0 ? ' is-active' : ''}" data-pin="${idx}" data-row="${p.row ?? ''}" tabindex="0" role="button" aria-label="${p.short ? `${p.short} · ` : ''}${p.name}: ${p.val}" style="--pin-c:${p.color}">
+      <circle class="pin-hit" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${hitR[idx].toFixed(1)}"/>
       <circle class="pin-pulse" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(p.r * 1.35).toFixed(1)}"/>
       <circle class="pin-core" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${p.r}"/>
-      ${p.short ? `<text x="${cx.toFixed(1)}" y="${(cy - p.r - 8).toFixed(1)}" text-anchor="middle">${p.short}</text>` : ''}
+      ${p.short ? `<text x="${(cx < 160 ? cx - 8 : cx > 1275 ? cx + 8 : cx).toFixed(1)}" y="${(cy - p.r - 8).toFixed(1)}" text-anchor="${cx < 160 ? 'start' : cx > 1275 ? 'end' : 'middle'}">${p.short}</text>` : ''}
     </g>`;
   }).join('');
   rdMap.innerHTML = `${grid}<path class="map-haiti" d="${P.haiti}"/><path class="map-land" d="${P.land}"/><path class="map-lakes" d="${P.lakes}"/><path class="map-borders" d="${P.borders}"/><path class="map-frontier" d="${P.frontier}"/>${pins}`;
@@ -483,7 +492,7 @@ function drawHom() {
   const x = year => 26 + (year - 2019) / 6 * (w - 52);
   const y = value => 32 + (1 - value / 15) * (h - 56);
   const grid = [0, 5, 10, 15].map(value =>
-    `<line x1="26" x2="${w - 26}" y1="${y(value)}" y2="${y(value)}" stroke="#ded5c7"/><text x="3" y="${y(value) - 4}" font-size="10" fill="#5e5b50">${value}</text>`
+    `<line x1="26" x2="${w - 26}" y1="${y(value)}" y2="${y(value)}" stroke="#ded5c7"/><text x="3" y="${y(value) - 4}" font-size="11" fill="#5e5b50">${value}</text>`
   ).join('');
   const vGuides = hom.map(([yr]) => `<line x1="${x(yr)}" x2="${x(yr)}" y1="24" y2="${y(0)}" stroke="#e6ddd0" stroke-dasharray="2 4"/>`).join('');
   const pts = hom.slice(1).map(([yr, val]) => [x(yr), y(val)]);
@@ -496,10 +505,11 @@ function drawHom() {
   const preGap = `<line x1="${x(2019)}" y1="${y(9.9)}" x2="${x(2022)}" y2="${y(13.2)}" stroke="#9e9484" stroke-width="1.6" stroke-dasharray="4 4"/>`;
   const area = `${line}L${x(2025)} ${y(0)}L${x(2022)} ${y(0)}Z`;
   const defs = `<defs><linearGradient id="homGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8c392a" stop-opacity=".2"/><stop offset="100%" stop-color="#8c392a" stop-opacity="0"/></linearGradient></defs>`;
+  const labels = hom.map(([year, value]) => `<text x="${x(year)}" y="${y(value) - 13}" text-anchor="middle" font-weight="700" font-size="12" fill="#22251f">${fmtNumber.format(value)}</text><text x="${x(year)}" y="${h - 5}" text-anchor="middle" font-size="11" fill="#4d5048">${year}</text>`).join('');
   chart.innerHTML = `${defs}${grid}${vGuides}${preGap}<path class="area" d="${area}" fill="url(#homGrad)"/><path class="ln" d="${line}" pathLength="1"/>` + hom.map(([year, value, note]) => {
     const color = year === 2022 || year === 2025 ? palette.clay : palette.olive;
-    return `<g class="chart-point" data-year="${year}" data-rate="${fmtNumber.format(value)}" data-note="${note}" data-cx="${x(year)}" data-cy="${y(value)}" tabindex="0" role="button" aria-label="Año ${year}: tasa ${fmtNumber.format(value)}. ${note}"><circle class="halo" cx="${x(year)}" cy="${y(value)}" r="10"/><circle cx="${x(year)}" cy="${y(value)}" r="5.5" fill="${color}" stroke="#fcfaf5" stroke-width="2"/><text x="${x(year)}" y="${y(value) - 13}" text-anchor="middle" font-weight="700" font-size="12" fill="#22251f">${fmtNumber.format(value)}</text><text x="${x(year)}" y="${h - 5}" text-anchor="middle" font-size="10.5" fill="#4d5048">${year}</text></g>`;
-  }).join('');
+    return `<g class="chart-point" data-year="${year}" data-rate="${fmtNumber.format(value)}" data-note="${note}" data-cx="${x(year)}" data-cy="${y(value)}" tabindex="0" role="button" aria-label="Año ${year}: tasa ${fmtNumber.format(value)}. ${note}"><rect class="hit" x="${x(year) - 15}" y="18" width="30" height="${Math.max(h - 18, 0)}"/><circle class="halo" cx="${x(year)}" cy="${y(value)}" r="10"/><circle cx="${x(year)}" cy="${y(value)}" r="5.5" fill="${color}" stroke="#fcfaf5" stroke-width="2"/></g>`;
+  }).join('') + `<g class="chart-labels" aria-hidden="true">${labels}</g>`;
   chart.querySelectorAll('.chart-point').forEach(pt => {
     const show = () => {
       if (!homTip) return;
